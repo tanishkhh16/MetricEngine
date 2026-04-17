@@ -1,0 +1,218 @@
+{
+  "_readme": "saas_intake ka apna column aliases file — saas_system se koi connection nahi. Naya column name aaye toh yahan add karo.",
+
+  "mrr": [
+    "mrr", "monthly recurring revenue", "monthly revenue",
+    "recurring revenue", "subscription revenue", "mrr (inr)",
+    "mrr (usd)", "monthly value", "recurring rev", "monthly_mrr"
+  ],
+
+  "arr": [
+    "arr", "annual recurring revenue", "annual revenue",
+    "yearly revenue", "arr (inr)", "arr (usd)"
+  ],
+
+  "revenue": [
+    "revenue", "total revenue", "net revenue", "net rev",
+    "gross revenue", "sales", "turnover", "income",
+    "amount (inr)", "amount (usd)", "total amount",
+    "revenue from operations", "income from operations",
+    "paid revenue", "collected revenue"
+  ],
+
+  "amount": [
+    "amount", "expense amount", "cost", "value", "spend",
+    "debit", "dr amount", "withdrawal", "payment amount",
+    "amount (inr)", "amount (usd)", "net amount",
+    "total amount", "invoice amount", "bill amount",
+    "meta ads spending", "ad spend", "ads spending",
+    "campaign spend", "marketing spend"
+  ],
+
+  "category": [
+    "category", "expense category", "type", "expense type",
+    "head", "expense head", "ledger group", "account head",
+    "cost head", "gl account", "tally group", "ledger",
+    "expense_category"
+  ],
+
+  "month": [
+    "month", "period", "date", "billing month",
+    "reporting month", "month/year", "billing period",
+    "invoice month", "transaction month"
+  ],
+
+  "customer_id": [
+    "customer_id", "cust_id", "client_id", "id",
+    "sr", "s.no", "serial", "#", "customer id",
+    "cust id", "client id"
+  ],
+
+  "customer_name": [
+    "customer_name", "customer name", "client name",
+    "company", "company name", "client", "name",
+    "firm", "party name", "account name", "business name",
+    "contact"
+  ],
+
+  "email": [
+    "email", "email_id", "e-mail", "mail",
+    "email address", "official email", "work email"
+  ],
+
+  "phone": [
+    "phone", "phone_number", "mobile", "contact number",
+    "phone number", "mobile number", "contact"
+  ],
+
+  "city": [
+    "city", "location", "town", "metro", "urban area"
+  ],
+
+  "state": [
+    "state", "province", "region"
+  ],
+
+  "country": [
+    "country", "geography", "country/region"
+  ],
+
+  "plan": [
+    "plan", "plan_name", "subscription", "package",
+    "tier", "product", "plan type", "subscription plan"
+  ],
+
+  "status": [
+    "status", "cust_status", "account status",
+    "active/churned", "customer status", "state",
+    "churned?", "is_active"
+  ],
+
+  "signup_date": [
+    "signup_date", "signup date", "start date",
+    "join date", "onboarding date", "contract start",
+    "created date", "activation date", "joining date",
+    "date of joining"
+  ],
+  "date_of_entry": [
+  "date of entry", "entry date", "invoice date",
+  "transaction date", "posting date"
+],
+"last_activity_date": [
+  "last activity date",
+  "last activity",
+  "last seen",
+  "last login"
+],
+
+"renewal_date": [
+    "renewal_date", "renewal date", "next billing date",
+    "subscription renewal", "contract renewal",
+    "renewal", "next payment date"
+  ],
+
+  "churn_date": [
+    "churn_date", "churn date", "end date",
+    "cancelled date", "contract end", "cancellation date",
+    "termination date", "exit date"
+  ],
+
+  "vendor": [
+    "vendor", "supplier", "party", "payee",
+    "paid to", "merchant", "party name", "vendor name",
+    "supplier name"
+  ],
+
+  "description": [
+    "description", "narration", "details", "particulars",
+    "remarks", "memo", "notes", "comments"
+  ],
+
+  "nps_score": [
+    "nps_score", "nps score", "nps", "net promoter score",
+    "customer satisfaction", "satisfaction score"
+  ],
+
+  "healthscore": [
+    "healthscore", "health score", "customer health",
+    "cs score", "health", "customer health score"
+  ],
+
+  "source": [
+    "source", "lead source", "acquisition channel",
+    "marketing channel", "traffic source", "channel",
+    "utm source"
+  ],
+
+  "owner": [
+    "owner", "account manager", "sales rep",
+    "customer success manager", "csm", "am",
+    "salesperson", "assigned to", "managed by"
+  ],
+
+  "contract_value": [
+    "contract value", "contract_value", "deal value",
+    "total contract value", "tcv", "acv",
+    "annual contract value"
+  ],
+
+  "closing_cash_balance": [
+    "closing_cash_balance", "closing balance",
+    "bank balance", "cash balance", "end balance",
+    "balance", "closing cash", "cash in hand"
+  ],
+
+  "cash_inflow_operations": [
+    "cash_inflow_operations", "inflow", "deposit",
+    "credit", "cr amount", "receipts", "collections",
+    "cash inflow", "money in"
+  ],
+
+  "cash_outflow_operations": [
+    "cash_outflow_operations", "outflow", "withdrawal",
+    "debit", "payments", "disbursements",
+    "cash outflow", "money out"
+  ],
+
+  "new_mrr": [
+    "new_mrr", "new mrr", "new revenue",
+    "new bookings", "new business", "new subscriptions"
+  ],
+
+  "churned_mrr": [
+    "churned_mrr", "churned mrr", "lost mrr",
+    "churn mrr", "churned revenue", "cancelled mrr"
+  ],
+
+  "expansion_mrr": [
+    "expansion_mrr", "expansion mrr", "upsell mrr",
+    "expansion revenue", "upsell revenue"
+  ],
+
+  "employee_count": [
+    "employee_count", "employees", "headcount",
+    "total employees", "team size", "staff count",
+    "no of employees", "number of employees"
+  ],
+
+  "emp_id": [
+    "emp_id", "employee id", "emp id", "staff id",
+    "employee_id", "empid"
+  ],
+
+  "salary": [
+    "salary", "ctc", "gross salary", "net salary",
+    "compensation", "payroll", "wages",
+    "monthly salary", "annual salary"
+  ],
+
+  "quarter": [
+    "quarter", "qtr", "q1", "q2", "q3", "q4",
+    "reporting quarter", "fiscal quarter"
+  ],
+
+  "industry": [
+    "industry", "sector", "vertical",
+    "business type", "industry vertical"
+  ]
+}

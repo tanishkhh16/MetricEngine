@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-03-22 17:54:15",
+  "company": "Technova",
+  "files": {
+    "customers": {
+      "status": "issues_found",
+      "accuracy": "85%",
+      "rows": 164,
+      "issues": [
+        "10 invalid emails",
+        "24 unparseable signup dates",
+        "5 invalid churn dates fixed"
+      ]
+    },
+    "expenses": {
+      "status": "clean",
+      "accuracy": "100%",
+      "rows": 135,
+      "issues": []
+    },
+    "expenses_hr_payroll": {
+      "status": "issues_found",
+      "accuracy": "90%",
+      "rows": 165,
+      "issues": [
+        "Month column missing",
+        "Unknown categories: ['PT', 'Freelance', 'On Notice', 'on notice', 'FT', 'Contractual', 'full-time', 'Consultant', 'Full Time', 'Contract', 'freelance', 'Probation', 'intern', 'Full-time', 'consultant', 'Part-time', 'Part Time', 'probation', 'Intern', 'contract']"
+      ]
+    },
+    "expenses_marketing_campaigns": {
+      "status": "issues_found",
+      "accuracy": "95%",
+      "rows": 121,
+      "issues": [
+        "55 amounts could not be parsed"
+      ]
+    },
+    "revenue": {
+      "status": "issues_found",
+      "accuracy": "95%",
+      "rows": 161,
+      "issues": [
+        "14 unparseable dates dropped"
+      ]
+    }
+  },
+  "overall_accuracy": "93%",
+  "total_issues": 7
+}

@@ -1,0 +1,187 @@
+{
+  "company_name": "Technova",
+  "client_id": "technova",
+  "generated_at": "2026-03-18 16:45:53",
+  "generated_by": "config_generator.py (actual file columns se)",
+  "files": {
+    "customers": "C:\\Users\\tanis\\OneDrive\\Desktop\\saas_intake\\clients\\technova\\input\\customer.xlsx",
+    "expenses": "C:\\Users\\tanis\\OneDrive\\Desktop\\saas_intake\\clients\\technova\\input\\expenses.xlsx",
+    "expenses_hr_payroll": "C:\\Users\\tanis\\OneDrive\\Desktop\\saas_intake\\clients\\technova\\input\\expenses_hr_payroll.xlsx",
+    "expenses_marketing_campaigns": "C:\\Users\\tanis\\OneDrive\\Desktop\\saas_intake\\clients\\technova\\input\\expenses_marketing_campaigns.xlsx",
+    "revenue": "C:\\Users\\tanis\\OneDrive\\Desktop\\saas_intake\\clients\\technova\\input\\revenue.xlsx"
+  },
+  "column_mapping": {
+    "customers": {
+      "customer_id": "Cust ID",
+      "customer_name": "Customer Name",
+      "email": "Email",
+      "phone": "Phone",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "signup_date": "Signup Date",
+      "plan": "Plan",
+      "source": "Source",
+      "owner": "Account Manager",
+      "nps_score": "NPS Score",
+      "status": "Churned?",
+      "churn_date": "Churn Date",
+       "last_activity_date": "Last Activity Date",
+      "renewal_date": "Renewal Date",
+      "expiry_date": "Expiry Date",
+      "arr": "ARR",
+      "mrr": "MRR"
+    },
+    "expenses": {
+      "month": "Date",
+      "category": "Category",
+      "description": "Remarks",
+      "amount": "Amount (INR)",
+      "vendor": "Vendor",
+      "net_amount": "Net Amount"
+    },
+    "expenses_hr_payroll": {
+      "emp_id": "Emp ID",
+      "category": "Employment Type",
+      "salary": "Basic Salary",
+      "employee_count": "PF Employee",
+      "description": "Remarks",
+      "signup_date": "Joining Date"
+    },
+    "expenses_marketing_campaigns": {
+      "month": "Start Date",
+      "category": "Campaign Type",
+      "description": "Notes",
+      "amount": "Budget Spent"
+    },
+    "revenue": {
+      "month":          "Month",
+      "revenue":        "Revenue",
+      "amount":         "Net Rev",
+      "average_order_value": "Avg Order Value",
+      "date_of_entry":  "Date of Entry",
+      "orders":         "# Orders",
+      "discount":       "Discount Given",
+      "target":         "Target"
+      
+    }
+  },
+  "base_types": {
+    "customers": "customers",
+    "expenses": "expenses",
+    "expenses_hr_payroll": "expenses",
+    "expenses_marketing_campaigns": "expenses",
+    "revenue": "revenue"
+  },
+  "date_formats": [
+    "%Y-%m-%d",
+    "%d-%m-%Y",
+    "%d/%m/%Y",
+    "%m/%d/%Y",
+    "%d-%b-%Y",
+    "%d-%b-%y",
+    "%b-%Y",
+    "%b-%y",
+    "%B-%Y",
+    "%B-%y",
+    "%Y/%m/%d",
+    "%d.%m.%Y",
+    "%d.%m.%y",
+    "%b %d, %Y",
+    "%B %d, %Y",
+    "%Y%m%d"
+  ],
+  "plan_config": {
+    "Starter": 999,
+    "Growth": 2499,
+    "Pro": 4999
+  },
+  "thresholds": {
+    "churn_rate_healthy": 2.0,
+    "churn_rate_critical": 5.0,
+    "gross_margin_healthy": 70.0,
+    "gross_margin_critical": 50.0,
+    "ltv_cac_healthy": 3.0,
+    "ltv_cac_critical": 1.0,
+    "runway_healthy": 18,
+    "runway_critical": 6
+  },
+  "available_kpis": {
+    "possible": [
+      "MRR — Monthly Recurring Revenue",
+      "ARR — Annual Recurring Revenue",
+      "New MRR",
+      "Churned MRR",
+      "Expansion MRR",
+      "Total Revenue",
+      "Revenue Growth Rate (MoM)",
+      "Revenue Growth Rate (YoY)",
+      "Total Active Customers",
+      "New Customers (MoM)",
+      "Churned Customers",
+      "Customer Churn Rate",
+      "Customer Growth Rate",
+      "LTV — Customer Lifetime Value",
+      "CAC — Customer Acquisition Cost",
+      "LTV : CAC Ratio",
+      "CAC Payback Period",
+      "NPS — Net Promoter Score",
+      "Avg Customer Health Score",
+      "GRR — Gross Revenue Retention",
+      "Logo Retention Rate",
+      "Revenue Churn Rate",
+      "Gross Profit",
+      "Gross Margin %",
+      "Total OpEx",
+      "EBITDA",
+      "Net Profit / Loss",
+      "Net Margin %",
+      "Burn Rate",
+      "Cash Burn Multiple",
+      "Rule of 40",
+      "Magic Number",
+      "SaaS Quick Ratio",
+      "ARR per Employee",
+      "Revenue per Employee",
+      "Sales Efficiency Ratio",
+      "ARPU — Avg Revenue Per User",
+      "ARPA — Avg Revenue Per Account",
+      "ACV — Annual Contract Value",
+      "TCV — Total Contract Value",
+      "Revenue by Plan / Tier",
+      "Revenue by Channel",
+      "Sales & Marketing Spend %",
+      "R&D / Tech Spend %",
+      "G&A Spend %",
+      "Headcount Cost %",
+      "Expense by Category"
+    ],
+    "partial": [
+      {
+        "kpi": "NRR — Net Revenue Retention",
+        "missing": [
+          "expansion_mrr"
+        ]
+      },
+      {
+        "kpi": "Runway (months)",
+        "missing": [
+          "closing_cash_balance"
+        ]
+      }
+    ],
+    "total_possible": 47,
+    "total_partial": 2
+  },
+  "alignment_rules": {
+  "revenue": "strict",
+  "customers": "forward_fill",
+  "expenses": "avg_3m"
+},
+  "output": {
+    "clean_dir": "C:\\Users\\tanis\\OneDrive\\Desktop\\saas_intake\\clients\\technova\\output\\clean",
+    "master_dir": "C:\\Users\\tanis\\OneDrive\\Desktop\\saas_intake\\clients\\technova\\output\\master",
+    "kpi_dir": "C:\\Users\\tanis\\OneDrive\\Desktop\\saas_intake\\clients\\technova\\output\\kpi",
+    "reports_dir": "C:\\Users\\tanis\\OneDrive\\Desktop\\saas_intake\\clients\\technova\\output\\reports"
+  }
+}

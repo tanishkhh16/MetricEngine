@@ -1,0 +1,54 @@
+{
+  "revenue": {
+    "file": "master_revenue.csv",
+    "columns": [
+      "month",
+      "total_revenue",
+      "paid_revenue",
+      "partial_revenue",
+      "pending_revenue",
+      "mom_growth_pct"
+    ]
+  },
+  "customers": {
+    "file": "master_customers.csv",
+    "columns": [
+      "month",
+      "beg_customers",
+      "new_customers",
+      "churned_customers",
+      "end_customers",
+      "churn_rate_pct",
+      "beg_mrr",
+      "new_mrr",
+      "churned_mrr",
+      "end_mrr",
+      "arr"
+    ]
+  },
+  "expenses": {
+    "file": "master_expenses.csv",
+    "columns": [
+      "month",
+      "Events",
+      "Infrastructure",
+      "Legal",
+      "Marketing",
+      "Miscellaneous",
+      "Office",
+      "Recruitment",
+      "Salaries",
+      "Tech",
+      "Travel",
+      "total_expenses"
+    ]
+  },
+  "cash_flow": {
+    "file": "master_cash_flow.csv",
+    "columns": []
+  },
+  "balance_sheet": {
+    "file": "master_balance_sheet.csv",
+    "columns": []
+  }
+}

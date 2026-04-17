@@ -1,0 +1,431 @@
+════════════════════════════════════════════════════════════
+  KPI FORMULA NOTES
+  CLIENT  : Technova
+  GENERATED : 2026-03-31 12:18:10
+  PERIOD  : 2023-04 → 2025-12
+  MONTHS  : 33
+════════════════════════════════════════════════════════════
+
+────────────────────────────────────────────────────────────
+  REVENUE KPIs
+────────────────────────────────────────────────────────────
+
+  KPI     : MRR — Monthly Recurring Revenue  [✅]
+  Industry: Sum of all active subscription revenue per month
+  Applied : end_mrr from master_customers
+  Reason  : end_mrr is the closing MRR for each month, calculated in convert.py from customer-level MRR data.
+
+  KPI     : ARR — Annual Recurring Revenue  [✅]
+  Industry: MRR × 12
+  Applied : end_mrr × 12
+  Reason  : Standard ARR projection from monthly MRR.
+
+  KPI     : New MRR  [✅]
+  Industry: Sum of MRR from customers who signed up this month
+  Applied : new_mrr from master_customers
+  Reason  : Directly available from customer-level cohort tracking.
+
+  KPI     : Churned MRR  [✅]
+  Industry: Sum of MRR lost from churned customers this month
+  Applied : churned_mrr from master_customers
+  Reason  : Directly available from customer-level churn tracking.
+
+  KPI     : Net New MRR  [✅]
+  Industry: New MRR + Expansion MRR − Churned MRR − Contraction MRR
+  Applied : New MRR − Churned MRR
+  Reason  : Expansion MRR not separately tracked in client data. Net New MRR = New MRR minus Churned MRR only.
+
+  KPI     : Total Revenue  [✅]
+  Industry: Sum of all revenue (recurring + one-time + services)
+  Applied : total_revenue from master_revenue
+  Reason  : total_revenue in master_revenue = paid + partial revenue aggregated monthly from transaction-level data.
+
+  KPI     : Revenue Growth Rate MoM%  [✅]
+  Industry: (This Month Revenue − Last Month Revenue) / Last Month Revenue × 100
+  Applied : mom_growth_pct from master_revenue (pre-calculated in convert.py)
+  Reason  : Pre-calculated during master file generation. Formula: pct_change() on total_revenue series.
+
+  KPI     : Revenue Growth Rate YoY%  [✅]
+  Industry: (This Month Revenue − Same Month Last Year) / Same Month Last Year × 100
+  Applied : total_revenue.pct_change(periods=12) × 100
+  Reason  : Calculated by comparing each month to same month 12 periods ago.
+
+  KPI     : ARPU — Average Revenue Per User  [✅]
+  Industry: Total MRR / Active Customer Count
+  Applied : end_mrr / end_customers
+  Reason  : MRR used (not total_revenue) as ARPU in SaaS context refers to recurring revenue per active user.
+
+────────────────────────────────────────────────────────────
+  CUSTOMER KPIs
+────────────────────────────────────────────────────────────
+
+  KPI     : Customer Churn Rate  [✅]
+  Industry: Churned Customers / Beginning Customers × 100
+  Applied : churn_rate_pct from master_customers (pre-calculated in convert.py)
+  Reason  : Formula: churned_customers / (beg_customers + new_customers) × 100. Pre-calculated during master file generation.
+
+  KPI     : Revenue Churn Rate  [✅]
+  Industry: Churned MRR / Beginning MRR × 100
+  Applied : churned_mrr / beg_mrr × 100
+  Reason  : Tracks revenue lost from churn — separate from customer count churn. Healthy < 1% monthly.
+
+  KPI     : New Customers  [✅]
+  Industry: Count of customers who signed up this month
+  Applied : new_customers from master_customers
+  Reason  : Directly available from customer signup cohort data.
+
+  KPI     : Active Customers  [✅]
+  Industry: Count of active customers at end of month
+  Applied : end_customers from master_customers
+  Reason  : end_customers = beg + new - churned, calculated in convert.py.
+
+  KPI     : Customer Growth Rate  [✅]
+  Industry: (End Customers − Beg Customers) / Beg Customers × 100
+  Applied : (new_customers − churned_customers) / beg_customers × 100
+  Reason  : Net customer change (new minus churned) as % of beginning count.
+
+  KPI     : Logo Retention Rate  [✅]
+  Industry: (Beg Customers − Churned Customers) / Beg Customers × 100
+  Applied : (beg_customers − churned_customers) / beg_customers × 100
+  Reason  : Measures what % of customers were retained regardless of revenue. Healthy > 90%.
+
+────────────────────────────────────────────────────────────
+  RETENTION KPIs
+────────────────────────────────────────────────────────────
+
+  KPI     : GRR — Gross Revenue Retention  [✅]
+  Industry: (Beg MRR − Churned MRR − Contraction MRR) / Beg MRR × 100
+  Applied : (beg_mrr − churned_mrr) / beg_mrr × 100
+  Reason  : Contraction MRR not separately tracked. Only churned MRR used. Healthy > 85%.
+
+  KPI     : NRR — Net Revenue Retention  [✅]
+  Industry: (Beg MRR + Expansion MRR − Churned MRR − Contraction MRR) / Beg MRR × 100
+  Applied : (beg_mrr − churned_mrr) / beg_mrr × 100
+  Reason  : expansion_mrr not available — NRR calculated without expansion. This understates true NRR. Healthy > 100%.
+
+  KPI     : SaaS Quick Ratio  [✅]
+  Industry: (New MRR + Expansion MRR) / (Churned MRR + Contraction MRR)
+  Applied : new_mrr / churned_mrr
+  Reason  : expansion_mrr not available — quick ratio uses new_mrr only. > 4 excellent, > 1 ok, < 1 shrinking.
+
+────────────────────────────────────────────────────────────
+  EXPENSES KPIs
+────────────────────────────────────────────────────────────
+
+  KPI     : Total OpEx  [✅]
+  Industry: Sum of all operating expenses
+  Applied : total_expenses from master_expenses
+  Reason  : Sum of all expense categories per month.
+
+  KPI     : Gross Burn Rate  [✅]
+  Industry: Total monthly cash outflow (all expenses)
+  Applied : total_expenses from master_expenses
+  Reason  : Gross Burn = total spend regardless of revenue.
+
+  KPI     : Net Burn Rate  [✅]
+  Industry: Total Expenses − Total Revenue
+  Applied : total_expenses − total_revenue
+  Reason  : Net Burn shows actual cash consumption after revenue. Positive = burning cash, Negative = profitable.
+
+  KPI     : Events % of OpEx  [✅]
+  Industry: Events Spend / Total OpEx × 100
+  Applied : Events / total_expenses × 100
+  Reason  : Shows Events's share of total operating expenses.
+
+  KPI     : Events % of Revenue  [✅]
+  Industry: Events Spend / Total Revenue × 100
+  Applied : Events / total_revenue × 100
+  Reason  : Benchmarks Events cost against revenue generated.
+
+  KPI     : Infrastructure % of OpEx  [✅]
+  Industry: Infrastructure Spend / Total OpEx × 100
+  Applied : Infrastructure / total_expenses × 100
+  Reason  : Shows Infrastructure's share of total operating expenses.
+
+  KPI     : Infrastructure % of Revenue  [✅]
+  Industry: Infrastructure Spend / Total Revenue × 100
+  Applied : Infrastructure / total_revenue × 100
+  Reason  : Benchmarks Infrastructure cost against revenue generated.
+
+  KPI     : Legal % of OpEx  [✅]
+  Industry: Legal Spend / Total OpEx × 100
+  Applied : Legal / total_expenses × 100
+  Reason  : Shows Legal's share of total operating expenses.
+
+  KPI     : Legal % of Revenue  [✅]
+  Industry: Legal Spend / Total Revenue × 100
+  Applied : Legal / total_revenue × 100
+  Reason  : Benchmarks Legal cost against revenue generated.
+
+  KPI     : Marketing % of OpEx  [✅]
+  Industry: Marketing Spend / Total OpEx × 100
+  Applied : Marketing / total_expenses × 100
+  Reason  : Shows Marketing's share of total operating expenses.
+
+  KPI     : Marketing % of Revenue  [✅]
+  Industry: Marketing Spend / Total Revenue × 100
+  Applied : Marketing / total_revenue × 100
+  Reason  : Benchmarks Marketing cost against revenue generated.
+
+  KPI     : Miscellaneous % of OpEx  [✅]
+  Industry: Miscellaneous Spend / Total OpEx × 100
+  Applied : Miscellaneous / total_expenses × 100
+  Reason  : Shows Miscellaneous's share of total operating expenses.
+
+  KPI     : Miscellaneous % of Revenue  [✅]
+  Industry: Miscellaneous Spend / Total Revenue × 100
+  Applied : Miscellaneous / total_revenue × 100
+  Reason  : Benchmarks Miscellaneous cost against revenue generated.
+
+  KPI     : Office % of OpEx  [✅]
+  Industry: Office Spend / Total OpEx × 100
+  Applied : Office / total_expenses × 100
+  Reason  : Shows Office's share of total operating expenses.
+
+  KPI     : Office % of Revenue  [✅]
+  Industry: Office Spend / Total Revenue × 100
+  Applied : Office / total_revenue × 100
+  Reason  : Benchmarks Office cost against revenue generated.
+
+  KPI     : Recruitment % of OpEx  [✅]
+  Industry: Recruitment Spend / Total OpEx × 100
+  Applied : Recruitment / total_expenses × 100
+  Reason  : Shows Recruitment's share of total operating expenses.
+
+  KPI     : Recruitment % of Revenue  [✅]
+  Industry: Recruitment Spend / Total Revenue × 100
+  Applied : Recruitment / total_revenue × 100
+  Reason  : Benchmarks Recruitment cost against revenue generated.
+
+  KPI     : Salaries % of OpEx  [✅]
+  Industry: Salaries Spend / Total OpEx × 100
+  Applied : Salaries / total_expenses × 100
+  Reason  : Shows Salaries's share of total operating expenses.
+
+  KPI     : Salaries % of Revenue  [✅]
+  Industry: Salaries Spend / Total Revenue × 100
+  Applied : Salaries / total_revenue × 100
+  Reason  : Benchmarks Salaries cost against revenue generated.
+
+  KPI     : Tech % of OpEx  [✅]
+  Industry: Tech Spend / Total OpEx × 100
+  Applied : Tech / total_expenses × 100
+  Reason  : Shows Tech's share of total operating expenses.
+
+  KPI     : Tech % of Revenue  [✅]
+  Industry: Tech Spend / Total Revenue × 100
+  Applied : Tech / total_revenue × 100
+  Reason  : Benchmarks Tech cost against revenue generated.
+
+  KPI     : Travel % of OpEx  [✅]
+  Industry: Travel Spend / Total OpEx × 100
+  Applied : Travel / total_expenses × 100
+  Reason  : Shows Travel's share of total operating expenses.
+
+  KPI     : Travel % of Revenue  [✅]
+  Industry: Travel Spend / Total Revenue × 100
+  Applied : Travel / total_revenue × 100
+  Reason  : Benchmarks Travel cost against revenue generated.
+
+  KPI     : data_status % of OpEx  [✅]
+  Industry: data_status Spend / Total OpEx × 100
+  Applied : data_status / total_expenses × 100
+  Reason  : Shows data_status's share of total operating expenses.
+
+  KPI     : data_status % of Revenue  [✅]
+  Industry: data_status Spend / Total Revenue × 100
+  Applied : data_status / total_revenue × 100
+  Reason  : Benchmarks data_status cost against revenue generated.
+
+  KPI     : confidence % of OpEx  [✅]
+  Industry: confidence Spend / Total OpEx × 100
+  Applied : confidence / total_expenses × 100
+  Reason  : Shows confidence's share of total operating expenses.
+
+  KPI     : confidence % of Revenue  [✅]
+  Industry: confidence Spend / Total Revenue × 100
+  Applied : confidence / total_revenue × 100
+  Reason  : Benchmarks confidence cost against revenue generated.
+
+────────────────────────────────────────────────────────────
+  FINANCIAL KPIs
+────────────────────────────────────────────────────────────
+
+  KPI     : COGS — Cost of Goods Sold  [✅]
+  Industry: Direct costs of delivering the service (Infrastructure + Tech)
+  Applied : Sum of: ['Infrastructure', 'Tech']
+  Reason  : COGS columns found dynamically using keywords. Columns used: ['Infrastructure', 'Tech']. These represent direct service delivery costs.
+
+  KPI     : Gross Profit  [✅]
+  Industry: Total Revenue − COGS
+  Applied : total_revenue − (Infrastructure + Tech)
+  Reason  : COGS calculated from Infrastructure + Tech columns. True COGS — not total expenses. Healthy SaaS GM > 70%.
+
+  KPI     : Gross Margin %  [✅]
+  Industry: Gross Profit / Total Revenue × 100
+  Applied : (total_revenue − COGS) / total_revenue × 100
+  Reason  : Based on actual COGS (Infrastructure + Tech). More accurate than using total expenses. Healthy SaaS > 70%, Excellent > 80%.
+
+  KPI     : Net Profit / Loss  [✅]
+  Industry: Total Revenue − Total Expenses (incl. tax, interest)
+  Applied : total_revenue − total_expenses
+  Reason  : All operating expenses included. Tax and interest not separately tracked.
+
+  KPI     : Net Margin %  [✅]
+  Industry: Net Profit / Total Revenue × 100
+  Applied : (total_revenue − total_expenses) / total_revenue × 100
+  Reason  : Based on total expenses. Healthy > 10%.
+
+  KPI     : EBITDA  [✅]
+  Industry: Revenue − OpEx (excl. interest, tax, depreciation, amortization)
+  Applied : total_revenue − total_expenses
+  Reason  : D&A, interest, tax not separately tracked — approximated as Revenue minus total operating expenses.
+
+  KPI     : Rule of 40  [✅]
+  Industry: Revenue Growth Rate % + Net Profit Margin %
+  Applied : Revenue_Growth_MoM_Pct + Net_Margin_Pct
+  Reason  : Standard SaaS health score. > 40 healthy, > 60 excellent. Uses MoM growth rate (monthly basis).
+
+────────────────────────────────────────────────────────────
+  UNIT ECONOMICS KPIs
+────────────────────────────────────────────────────────────
+
+  KPI     : LTV — Customer Lifetime Value  [✅]
+  Industry: ARPU × Gross Margin % / Monthly Churn Rate
+  Applied : ARPU × (Gross_Margin_Pct / 100) / (Churn_Rate_Pct / 100)
+  Reason  : Full LTV formula with gross margin. Gross margin uses proxy costs (no COGS). Interpret with caution.
+
+  KPI     : CAC — Customer Acquisition Cost  [✅]
+  Industry: Total Sales & Marketing Spend / New Customers
+  Applied : (Marketing) / new_customers
+  Reason  : S&M columns found dynamically: ['Marketing']. CAC = sum of these categories / new customers acquired.
+
+  KPI     : LTV:CAC Ratio  [✅]
+  Industry: LTV / CAC
+  Applied : LTV / CAC
+  Reason  : 3:1 healthy, 5:1+ excellent, <1:1 danger zone.
+
+  KPI     : CAC Payback Period  [✅]
+  Industry: CAC / (ARPU × Gross Margin %)
+  Applied : CAC / (ARPU × Gross_Margin_Pct)
+  Reason  : Full payback formula. Gross margin uses proxy costs. < 12 months excellent, < 18 months healthy.
+
+════════════════════════════════════════════════════════════
+  ASSUMPTIONS & DEVIATIONS SUMMARY
+════════════════════════════════════════════════════════════
+  1. MRR — Monthly Recurring Revenue
+     → end_mrr is the closing MRR for each month, calculated in convert.py from customer-level MRR data.
+  2. ARR — Annual Recurring Revenue
+     → Standard ARR projection from monthly MRR.
+  3. New MRR
+     → Directly available from customer-level cohort tracking.
+  4. Churned MRR
+     → Directly available from customer-level churn tracking.
+  5. Net New MRR
+     → Expansion MRR not separately tracked in client data. Net New MRR = New MRR minus Churned MRR only.
+  6. Total Revenue
+     → total_revenue in master_revenue = paid + partial revenue aggregated monthly from transaction-level data.
+  7. Revenue Growth Rate MoM%
+     → Pre-calculated during master file generation. Formula: pct_change() on total_revenue series.
+  8. Revenue Growth Rate YoY%
+     → Calculated by comparing each month to same month 12 periods ago.
+  9. ARPU — Average Revenue Per User
+     → MRR used (not total_revenue) as ARPU in SaaS context refers to recurring revenue per active user.
+  10. Customer Churn Rate
+     → Formula: churned_customers / (beg_customers + new_customers) × 100. Pre-calculated during master file generation.
+  11. Revenue Churn Rate
+     → Tracks revenue lost from churn — separate from customer count churn. Healthy < 1% monthly.
+  12. New Customers
+     → Directly available from customer signup cohort data.
+  13. Active Customers
+     → end_customers = beg + new - churned, calculated in convert.py.
+  14. Customer Growth Rate
+     → Net customer change (new minus churned) as % of beginning count.
+  15. Logo Retention Rate
+     → Measures what % of customers were retained regardless of revenue. Healthy > 90%.
+  16. GRR — Gross Revenue Retention
+     → Contraction MRR not separately tracked. Only churned MRR used. Healthy > 85%.
+  17. NRR — Net Revenue Retention
+     → expansion_mrr not available — NRR calculated without expansion. This understates true NRR. Healthy > 100%.
+  18. SaaS Quick Ratio
+     → expansion_mrr not available — quick ratio uses new_mrr only. > 4 excellent, > 1 ok, < 1 shrinking.
+  19. Total OpEx
+     → Sum of all expense categories per month.
+  20. Gross Burn Rate
+     → Gross Burn = total spend regardless of revenue.
+  21. Net Burn Rate
+     → Net Burn shows actual cash consumption after revenue. Positive = burning cash, Negative = profitable.
+  22. Events % of OpEx
+     → Shows Events's share of total operating expenses.
+  23. Events % of Revenue
+     → Benchmarks Events cost against revenue generated.
+  24. Infrastructure % of OpEx
+     → Shows Infrastructure's share of total operating expenses.
+  25. Infrastructure % of Revenue
+     → Benchmarks Infrastructure cost against revenue generated.
+  26. Legal % of OpEx
+     → Shows Legal's share of total operating expenses.
+  27. Legal % of Revenue
+     → Benchmarks Legal cost against revenue generated.
+  28. Marketing % of OpEx
+     → Shows Marketing's share of total operating expenses.
+  29. Marketing % of Revenue
+     → Benchmarks Marketing cost against revenue generated.
+  30. Miscellaneous % of OpEx
+     → Shows Miscellaneous's share of total operating expenses.
+  31. Miscellaneous % of Revenue
+     → Benchmarks Miscellaneous cost against revenue generated.
+  32. Office % of OpEx
+     → Shows Office's share of total operating expenses.
+  33. Office % of Revenue
+     → Benchmarks Office cost against revenue generated.
+  34. Recruitment % of OpEx
+     → Shows Recruitment's share of total operating expenses.
+  35. Recruitment % of Revenue
+     → Benchmarks Recruitment cost against revenue generated.
+  36. Salaries % of OpEx
+     → Shows Salaries's share of total operating expenses.
+  37. Salaries % of Revenue
+     → Benchmarks Salaries cost against revenue generated.
+  38. Tech % of OpEx
+     → Shows Tech's share of total operating expenses.
+  39. Tech % of Revenue
+     → Benchmarks Tech cost against revenue generated.
+  40. Travel % of OpEx
+     → Shows Travel's share of total operating expenses.
+  41. Travel % of Revenue
+     → Benchmarks Travel cost against revenue generated.
+  42. data_status % of OpEx
+     → Shows data_status's share of total operating expenses.
+  43. data_status % of Revenue
+     → Benchmarks data_status cost against revenue generated.
+  44. confidence % of OpEx
+     → Shows confidence's share of total operating expenses.
+  45. confidence % of Revenue
+     → Benchmarks confidence cost against revenue generated.
+  46. COGS — Cost of Goods Sold
+     → COGS columns found dynamically using keywords. Columns used: ['Infrastructure', 'Tech']. These represent direct service delivery costs.
+  47. Gross Profit
+     → COGS calculated from Infrastructure + Tech columns. True COGS — not total expenses. Healthy SaaS GM > 70%.
+  48. Gross Margin %
+     → Based on actual COGS (Infrastructure + Tech). More accurate than using total expenses. Healthy SaaS > 70%, Excellent > 80%.
+  49. Net Profit / Loss
+     → All operating expenses included. Tax and interest not separately tracked.
+  50. Net Margin %
+     → Based on total expenses. Healthy > 10%.
+  51. EBITDA
+     → D&A, interest, tax not separately tracked — approximated as Revenue minus total operating expenses.
+  52. Rule of 40
+     → Standard SaaS health score. > 40 healthy, > 60 excellent. Uses MoM growth rate (monthly basis).
+  53. LTV — Customer Lifetime Value
+     → Full LTV formula with gross margin. Gross margin uses proxy costs (no COGS). Interpret with caution.
+  54. CAC — Customer Acquisition Cost
+     → S&M columns found dynamically: ['Marketing']. CAC = sum of these categories / new customers acquired.
+  55. CAC Payback Period
+     → Full payback formula. Gross margin uses proxy costs. < 12 months excellent, < 18 months healthy.
+
+════════════════════════════════════════════════════════════
+  NOTE: All formulas are industry-standard SaaS metrics.
+  Deviations are due to data availability for this client.
+  Interpret flagged KPIs with the stated assumptions in mind.
+════════════════════════════════════════════════════════════
